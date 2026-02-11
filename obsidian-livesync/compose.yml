@@ -1,0 +1,15 @@
+# ~/docker/obsidian-livesync/compose.yml
+services:
+  couchdb:
+    image: couchdb:3.3.3
+    container_name: obsidian-livesync
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}" # 権限エラー回避のためユーザーIDを指定
+    environment:
+      - COUCHDB_USER=${COUCHDB_USER}
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD}
+    volumes:
+      - ./data:/opt/couchdb/data
+      - ./local.ini:/opt/couchdb/etc/local.d/local.ini
+    ports:
+      - "5984:5984"

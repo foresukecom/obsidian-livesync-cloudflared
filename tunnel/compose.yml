@@ -1,0 +1,10 @@
+version: "3.8"
+
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared_gateway
+    restart: always
+    command: tunnel run
+    env_file:
+      - .env
